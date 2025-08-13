@@ -1,0 +1,515 @@
+.app {
+  min-height: 100vh;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  color: #333;
+  position: relative;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+  margin-left: 200px;
+  padding: 20px;
+}
+
+.app-title {
+  font-size: 48px;
+  font-weight: bold;
+  color: #333;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.chess-icon {
+  font-size: 56px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.chess-icon:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.chess-icon:nth-child(2) {
+  animation-delay: 1.5s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.app-subtitle {
+  font-size: 18px;
+  color: #666;
+  margin-top: 10px;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 200px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+
+.boards-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+}
+
+.traffic-light-moving {
+  position: absolute;
+  top: 19px;
+  left: 240px;
+  z-index: 10;
+}
+
+.light-circle {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: #4CAF50;
+}
+
+.board-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.player-label {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  padding: 10px 20px;
+  min-width: 150px;
+}
+
+.white-side .player-label {
+  color: #333;
+}
+
+.black-side .player-label {
+  color: #333;
+}
+
+.turn-indicator {
+  font-size: 16px;
+  font-weight: 500;
+  color: #667eea;
+}
+
+.side-menu {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 200px;
+  height: 100vh;
+  background: #fff;
+  border-right: 1px solid #e0e0e0;
+  padding: 20px 0;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.menu-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+  background-color: #f8f9fa;
+}
+
+.toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-section {
+  margin-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.menu-title {
+  padding: 12px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.move-list-vertical {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.move-item-vertical {
+  padding: 6px 20px;
+  font-size: 12px;
+  color: #666;
+  font-family: 'Courier New', monospace;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.game-result-side {
+  margin: 20px;
+  padding: 12px;
+  background: #e3f2fd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  color: #1976d2;
+}
+
+.game-info {
+  padding: 0 20px 10px;
+}
+
+.active-player {
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  text-align: center;
+}
+
+.game-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.game-actions .menu-item {
+  padding: 8px 12px;
+  font-size: 13px;
+  text-align: center;
+  border-radius: 4px;
+  background: #f8f9fa;
+}
+
+.game-actions .menu-item:hover {
+  background: #e9ecef;
+}
+
+.control-group-horizontal {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.toggle-label-horizontal {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 10px;
+}
+
+.controls-panel h3,
+.history-panel h3 {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 20px;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 10px;
+}
+
+.control-group {
+  margin: 20px 0;
+}
+
+.control-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.control-btn.new-game {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.control-btn.new-game:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.control-btn.undo {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.control-btn.undo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+}
+
+.btn-icon {
+  font-size: 16px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.toggle-input {
+  display: none;
+}
+
+.toggle-slider {
+  width: 32px;
+  height: 16px;
+  background: #ccc;
+  border-radius: 16px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  left: 2px;
+  bottom: 2px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.toggle-input:checked + .toggle-slider {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.toggle-input:checked + .toggle-slider::before {
+  transform: translateX(16px);
+}
+
+.toggle-text {
+  font-weight: 400;
+  color: #333;
+  font-size: 14px;
+}
+
+.mode-description {
+  font-size: 14px;
+  color: #666;
+  margin-top: 5px;
+  padding-left: 60px;
+}
+
+.game-result {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.game-result h3 {
+  color: white;
+  border: none;
+  margin: 0;
+}
+
+.game-result p {
+  margin: 10px 0 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.board-container {
+  flex-shrink: 0;
+}
+
+.move-history-horizontal {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+}
+
+.move-history-horizontal h3 {
+  margin-top: 0;
+  color: #2c3e50;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.move-list-horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+.move-item-horizontal {
+  background: #f8f9fa;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #2c3e50;
+  white-space: nowrap;
+}
+
+.no-moves {
+  color: #999;
+  font-style: italic;
+  text-align: center;
+}
+
+.move-item {
+  display: flex;
+  padding: 8px;
+  background: #f8f9fa;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+
+.move-item:hover {
+  background: #e9ecef;
+}
+
+.move-number {
+  font-weight: bold;
+  color: #667eea;
+  margin-right: 10px;
+  min-width: 30px;
+}
+
+.move-notation {
+  color: #2c3e50;
+  font-family: 'Courier New', monospace;
+}
+
+.app-footer {
+  text-align: center;
+  color: white;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.app-footer p {
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.feature-badges {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Scrollbar styling */
+.move-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.move-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.move-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+}
+
+.move-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Responsive design */
+@media (max-width: 1400px) {
+  .boards-layout {
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+  }
+  
+  .board-section {
+    width: 100%;
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 32px;
+  }
+  
+  .chess-icon {
+    font-size: 38px;
+  }
+  
+  .control-group-horizontal {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .player-label {
+    font-size: 20px;
+  }
+  
+  .dual-board-container {
+    padding: 10px;
+  }
+}
